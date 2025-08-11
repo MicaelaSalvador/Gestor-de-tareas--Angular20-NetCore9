@@ -1,0 +1,7 @@
+<form (submit)="addTodo()" class="flex gap-2 items-center">
+    <mat-form-field appearance="fill" class="w-full">
+        <mat-label>Nueva tarea</mat-label>
+        <input matInput [formControl]="titleControl" placeholder="Escribe una tarea">
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit"> Agregar</button>
+</form>

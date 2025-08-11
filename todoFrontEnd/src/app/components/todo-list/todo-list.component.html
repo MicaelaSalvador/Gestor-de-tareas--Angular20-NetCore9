@@ -1,0 +1,13 @@
+<app-todo-form (todoAdded)="onTodoAdded()" ></app-todo-form>
+<mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+<mat-list *ngIf="!loading">
+    <mat-list-item *ngFor="let todo of todos">
+      <mat-checkbox [checked]="todo.completed" (change)="toggle(todo)"></mat-checkbox>
+        <span [class.line-through]="todo.completed" class="flex-1 ml-3">
+            {{todo.title}}
+        </span>
+        <button mat-icon-button colo="warn" (click)="delete(todo.id)">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </mat-list-item>
+</mat-list>
