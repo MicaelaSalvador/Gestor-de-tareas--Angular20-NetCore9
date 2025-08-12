@@ -3,7 +3,6 @@ import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Todo } from '../Models/todo.model';
-import { Title } from '@angular/platform-browser';
 
 @Injectable({
   providedIn: 'root'
@@ -19,20 +18,17 @@ export class TodoService {
   }
 
   // Agregar una nueva tarea
-  addTodo(title: string): Observable<Todo> {
-    const newTodo = { title, completed: false };
-    return this.http.post<Todo>(this.apiUrl, newTodo);
+  addTodo(todo: Partial<Todo>): Observable<Todo> {
+    return this.http.post<Todo>(this.apiUrl, todo);
   }
 
   //Cambiar estado de completado
-  toggleTodo(todo: Todo): Observable<any> {
-    const updateTodo = { ...todo, completed: !todo.completed };
-    return this.http.put(`${this.apiUrl}/{todo.id}`, updateTodo)
+  updateTodo(todo: Todo): Observable<Todo> {
+    return this.http.put<Todo>(`${this.apiUrl}/{todo.id}`, todo)
   }
 
   //Eliminar tarea
-  deleteTodo(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/${id}`);
+  deleteTodo(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-
 }

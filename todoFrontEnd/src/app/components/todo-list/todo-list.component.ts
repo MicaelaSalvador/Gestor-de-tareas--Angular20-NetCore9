@@ -9,13 +9,17 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { TodoFormComponent } from '../todo-form/todo-form.component';
 import { MatInputModule } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-todo-list',
-  imports: [MatProgressBarModule, MatListModule, MatCheckboxModule, MatButtonModule, MatIconModule,CommonModule,TodoFormComponent,MatInputModule],
+  imports: [MatProgressBarModule, MatListModule, MatCheckboxModule, MatButtonModule, MatIconModule, CommonModule, TodoFormComponent, MatInputModule, FormsModule],
   templateUrl: './todo-list.component.html',
+  styleUrl: './todo-list.component.scss'
 })
+
 export class TodoListComponent implements OnInit {
+
   todos: Todo[] = [];
   loading = false;
 
@@ -27,35 +31,15 @@ export class TodoListComponent implements OnInit {
   }
 
   getTodos() {
-    this.loading = true;
-    this.todoService.getTodos().subscribe({
-      next: (data) => {
-        this.todos = data;
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Error al obtener tareas', err);
-        this.loading = false;
-      }
-    });
+    this.todoService.getTodos().subscribe(data => this.todos = data);
   }
 
-  onTodoAdded(){
-    this.getTodos(); //refresca cuando se agrega una nueva tarea
+  toggleComplete(todo: Todo) {
+    this.todoService.updateTodo({ ...todo, completed: !todo.completed })
+      .subscribe(() => this.getTodos());
   }
 
-  toggle(todo: Todo) {
-    this.todoService.toggleTodo(todo).subscribe({
-      next: () => this.getTodos(),
-      error: (err) => console.error('Error aal cambiar estado', err)
-    });
+  deleteTodo(id: number) {
+    this.todoService.deleteTodo(id).subscribe(() => this.getTodos());
   }
-
-  delete(id: number) {
-    this.todoService.deleteTodo(id).subscribe({
-      next: () => this.getTodos(),
-      error: (err) => console.error('Error al eliminar', err)
-    });
-  }
-
 }

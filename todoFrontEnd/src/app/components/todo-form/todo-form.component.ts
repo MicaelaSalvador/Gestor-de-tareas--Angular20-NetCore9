@@ -1,35 +1,31 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TodoService } from '../../services/todo.service';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatButtonModule} from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { CommonModule } from '@angular/common';
 
 
 @Component({
   selector: 'app-todo-form',
-  imports: [MatFormFieldModule,MatButtonModule,ReactiveFormsModule,MatInputModule,CommonModule],
+  imports: [MatFormFieldModule, MatButtonModule, ReactiveFormsModule, MatInputModule, CommonModule, FormsModule],
   templateUrl: './todo-form.component.html',
-  styleUrl: './todo-form.scss'
+  styleUrl: './todo-form.component.scss'
 })
 export class TodoFormComponent {
-  titleControl = new FormControl('', Validators.required);
-
+  title = '';
   @Output() todoAdded = new EventEmitter<void>();
 
-  constructor(private todoServicie: TodoService) { }
+  constructor(private todoService: TodoService) { }
 
   addTodo() {
-    if (this.titleControl.valid) {
-      this.todoServicie.addTodo(this.titleControl.value!).subscribe({
-        next: () => {
-          this.titleControl.reset();
-          this.todoAdded.emit(); //notifica al padre que se agrego una tarea
-        },
-        error: (err) => console.error('Error al agregar tarea', err)
-      });
-    }
-  }
+    if (!this.title.trim()) return;
 
+    this.todoService.addTodo({ title: this.title, completed: false })
+      .subscribe(() => {
+        this.title = '';
+        this.todoAdded.emit();
+      });
+  }
 }
